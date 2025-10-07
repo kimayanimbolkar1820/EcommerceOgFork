@@ -2,8 +2,14 @@ import React, { useState } from "react";
 import { CiStar } from "react-icons/ci";
 import { products } from "../products";
 import { useNavigate } from "react-router-dom";
+import { useSearch } from "../context/SearchContext";
 
-const ProductPage = ({ searchQuery }) => {
+
+
+
+
+const ProductPage = () => {
+  const { searchQuery } = useSearch();
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 12;
@@ -30,7 +36,7 @@ const filteredProducts = products.filter((product) =>
   };
 
   return (
-    <div className="container mx-auto px-4 py-6">
+    <div className="container mx-auto px-4 py-6 mt-1">
       {/* Product Grid */}
       <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {currentProducts.length > 0 ? (

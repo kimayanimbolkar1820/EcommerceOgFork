@@ -1,12 +1,18 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import Category from "./Category";
+import Category from "../components/Category";
 import { products } from "../products";
 import { CiStar } from "react-icons/ci";
 import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 import RelatedPage from "./RelatedProducts";
+import { CiHeart } from "react-icons/ci";
+import { useWishlist } from "../context/WishlistContext";
+
 
 const ProductDetailPage = () => {
+
+  const { wishlist, addToWishlist, removeFromWishlist } = useWishlist();
+
   const { slug } = useParams();
 
   // Find product by slug
@@ -85,6 +91,20 @@ const ProductDetailPage = () => {
             <button className="w-full sm:w-auto px-10 py-3 border-2 border-blue-800 text-blue-800 rounded-lg hover:bg-blue-100 transition">
               Add to Cart
             </button>
+            <button
+    onClick={() =>
+      wishlist.some((item) => item.id === product.id)
+        ? removeFromWishlist(product.id)
+        : addToWishlist(product)
+    }
+    className={`p-5 rounded-full transition ${
+      wishlist.some((item) => item.id === product.id)
+        ? "bg-red-100 text-red-600"
+        : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+    }`}
+  >
+    <CiHeart className="text-xl" />
+  </button>
           </div>
 
           {/* Additional Info */}

@@ -1,15 +1,17 @@
+
 import React from "react";
 
 const Category = () => {
   return (
-    <div className="w-full bg-white shadow-md sticky top-[60px] z-50">
+    <div className="w-full bg-white shadow-md sticky top-[64px] z-50 ">
       <ul
         className="
           flex 
           items-center 
           justify-between
+           max-w-7xl mx-auto px-4 
           gap-15
-          px-10 
+          
           py-3 
           text-sm 
           font-medium 
